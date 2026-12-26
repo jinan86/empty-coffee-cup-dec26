@@ -29,7 +29,13 @@ def validate(text):
         raise ValueError("entry must not be only white space")
     if text != text.strip():
         raise ValueError("entry must not start or end with white space")
-    text.encode("utf-8")  # must be encodable as UTF-8
+    if "  " in text:
+        raise ValueError("entry must not contain double spaces")
+    if text.count(".") < 2:
+        raise ValueError("entry needs its deadpan full stops to land")
+    encoded = text.encode("utf-8")  # must be encodable as UTF-8
+    if len(encoded) > MAX_CHARS + 16:
+        raise ValueError("entry is too heavy in UTF-8 bytes for a text message")
     return text
 
 
